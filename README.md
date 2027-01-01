@@ -148,3 +148,8 @@ before lifting the pen.
    32 points, normalizes size and position, and finds the closest template. Stroke order and
    direction don't matter. Built-in templates for A–Z and 0–9 are in `letters.py`; letters you
    teach are saved to `templates/user_templates.json` and are usually much more accurate.
+
+---
+
+## License
+[MIT](LICENSE): free to use, change and share, as long as the copyright notice stays with it.
