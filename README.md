@@ -4,10 +4,19 @@ Control your Mac with hand gestures from the MacBook webcam. Runs as a menu bar 
 processed on your Mac and video is never stored or sent anywhere.
 
 ## Install the app
+You need a Mac with Apple silicon (M1 or later), macOS 13 or later, and Python 3.12
+(`brew install python@3.12`).
+
 ```bash
+git clone https://github.com/UmairArshadShk/MacGestureControl.git
+cd MacGestureControl
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ./build_app.sh --dmg      # builds dist/Gesture Control.app and dist/GestureControl.dmg
 ```
-Drag **Gesture Control.app** into **Applications** (or open the DMG and drag it onto the
+The first build also downloads the MediaPipe hand model (~8 MB) into `models/`.
+
+Then drag **Gesture Control.app** into **Applications** (or open the DMG and drag it onto the
 Applications shortcut), then open it.
 
 **First launch:** the Settings window opens and walks you through two permissions:
@@ -28,7 +37,8 @@ The first launch takes ~20 s while a font cache is built; after that it opens in
 - **Camera Preview**: see what the camera sees and which pose is recognised. Handy for practising.
 
 ## Notes for development
-- Run from source without building: `.venv/bin/python gesture_app.py`.
+- Run from source without building: `.venv/bin/python gesture_app.py`. If you haven't built the app yet, get the
+  hand model first: `.venv/bin/python -c "from app import ensure_model; ensure_model()"`.
 - The build is signed "ad hoc" (for this Mac). macOS ties permissions to the signature, so
   **after each rebuild**, remove Gesture Control from Accessibility in System Settings and add it
   again. To give the app to other people, sign it with an Apple Developer ID and notarize it.
@@ -83,10 +93,7 @@ Use `--invert` if you'd rather "hand right = go right".
    `indicator.py` draws the floating badge with AppKit.
 
 ## Setup
-```bash
-/opt/homebrew/bin/python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
+Clone the repo and create `.venv` as in [Install the app](#install-the-app); you don't need to run `build_app.sh`.
 The first run downloads the MediaPipe hand model (~8 MB) into `models/`.
 
 ## Permissions (one-time, for the terminal app you run it from)

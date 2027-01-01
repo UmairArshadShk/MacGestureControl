@@ -7,6 +7,13 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 APP="dist/Gesture Control.app"
 
+if ! "$PY" -c "import PyInstaller, mediapipe, AVFoundation, HIServices, ServiceManagement" 2>/dev/null; then
+  echo "Some packages are missing. Set up the project first:"
+  echo "  python3.12 -m venv .venv"
+  echo "  .venv/bin/pip install -r requirements.txt"
+  exit 1
+fi
+
 [ -f models/hand_landmarker.task ] || $PY -c "from app import ensure_model; ensure_model()"
 [ -f resources/AppIcon.icns ] || $PY tools/make_icon.py
 

@@ -12,6 +12,7 @@ Run:  .venv/bin/python app.py            (press q in the preview window to quit)
 
 import argparse
 import csv
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -42,10 +43,21 @@ HOLD_LABELS = {"thumbs_up": "Volume +", "thumbs_down": "Volume −", "open": "Pl
 
 
 def ensure_model():
+    """Path of the hand model, downloaded on first use. It gets its real name only once it is complete,
+    so an interrupted download never leaves a broken model behind."""
     if not MODEL_PATH.exists():
         MODEL_PATH.parent.mkdir(exist_ok=True)
         print(f"Downloading hand model to {MODEL_PATH} ...")
-        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+        part = MODEL_PATH.with_suffix(".part")
+        for attempts_left in (2, 1, 0):
+            try:
+                urllib.request.urlretrieve(MODEL_URL, part)
+                break
+            except OSError as exc:            # no connection, dropped, or cut short
+                if not attempts_left:
+                    sys.exit(f"Couldn't download the hand model: {exc}\nCheck your connection and try again.")
+                print("Download interrupted, trying again ...")
+        part.replace(MODEL_PATH)
     return str(MODEL_PATH)
 
 

@@ -1,4 +1,13 @@
+# Hand tracking
 mediapipe>=1.3
 opencv-python>=4.10
-pyobjc-framework-Quartz>=10
+
+# macOS: windows and menus, key presses, camera permission, Accessibility check, Open at Login
 pyobjc-framework-Cocoa>=10
+pyobjc-framework-Quartz>=10
+pyobjc-framework-AVFoundation>=10
+pyobjc-framework-ApplicationServices>=10
+pyobjc-framework-ServiceManagement>=10
+
+# Packaging (build_app.sh)
+pyinstaller>=6
